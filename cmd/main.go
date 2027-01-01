@@ -36,13 +36,13 @@ func main() {
 
 	restConfig, restErr := clientConfig.ClientConfig()
 	if restErr != nil {
-		_, _ = writer.WriteString(fmt.Sprintf("cannot retrieve REST configuration: %s", restErr.Error())) //nolint:perfsprint
+		_, _ = fmt.Fprintf(writer, "cannot retrieve REST configuration: %s", restErr.Error())
 		os.Exit(1)
 	}
 
 	k8sClient, clientErr := client.New(restConfig, client.Options{Scheme: scheme})
 	if clientErr != nil {
-		_, _ = writer.WriteString(fmt.Sprintf("cannot generate Kubernetes configuration: %s", clientErr))
+		_, _ = fmt.Fprintf(writer, "cannot generate Kubernetes configuration: %s", clientErr)
 		os.Exit(1)
 	}
 

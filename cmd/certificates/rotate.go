@@ -67,8 +67,7 @@ func NewRotateCertificates(writer io.Writer, flags *genericclioptions.ConfigFlag
 			if err := (&commands.Helper{Client: k8sClient}).RotateCertificate(cmd.Context(), *flags.Namespace, args[0], certsToDelete); err != nil {
 				return err //nolint:wrapcheck
 			}
-			//nolint:perfsprint
-			_, _ = writer.Write([]byte(fmt.Sprintf("The following certificates have been successfully rotated: %s", strings.Join(certsToDelete.Keys(), ","))))
+			_, _ = fmt.Fprintf(writer, "The following certificates have been successfully rotated: %s", strings.Join(certsToDelete.Keys(), ","))
 
 			return nil
 		},

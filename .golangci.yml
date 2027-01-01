@@ -1,20 +1,6 @@
-linters-settings:
-  exhaustruct:
-    exclude:
-      - '.+/client\.New$'
-      - '.+/client\.Options$'
-      - '.+/cobra\.Command$'
-  gci:
-    sections:
-      - standard
-      - default
-      - prefix(github.com/clastix/kamaji-kubectl-plugin)
-  goheader:
-    template: |-
-      Copyright 2024 Clastix Labs
-      SPDX-License-Identifier: Apache-2.0
-
+version: "2"
 linters:
+  default: all
   disable:
     - cyclop
     - depguard
@@ -23,13 +9,50 @@ linters:
     - gochecknoglobals
     - gomoddirectives
     - lll
+    # deprecated in golangci-lint v2, replaced by the _v5 versions
+    - exhaustruct
     - wsl
-    # deprecated linters
-    - exportloopref
-  enable-all: true
-
-run:
-  timeout: 5m
-
+    # wsl was already disabled; noinlineerr is new in v2 and conflicts with the code style
+    - wsl_v5
+    - noinlineerr
+  settings:
+    exhaustruct_v5:
+      ignore-patterns:
+        - .+/client\.New$
+        - .+/client\.Options$
+        - .+/cobra\.Command$
+    goheader:
+      template: |-
+        Copyright 2024 Clastix Labs
+        SPDX-License-Identifier: Apache-2.0
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
 issues:
   max-issues-per-linter: 0
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/clastix/kamaji-kubectl-plugin)
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
