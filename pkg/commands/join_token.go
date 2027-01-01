@@ -17,7 +17,6 @@ import (
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/client-go/tools/clientcmd"
 	"k8s.io/kubernetes/cmd/kubeadm/app/util/pubkeypin"
-	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -111,7 +110,7 @@ func (h *Helper) JoinToken(ctx context.Context, namespace, name string, skipExpi
 			}
 		}
 
-		token = ptr.To(secret)
+		token = new(secret)
 
 		break
 	}
